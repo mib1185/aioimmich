@@ -130,11 +130,8 @@ class CacheEntry:
         url = f&#34;{self.base_url}/{end_point}&#34;
 
         cache_key = f&#34;{method}_{end_point}_{params}&#34;
-        if cache_key not in self.cache:
-            self.cache[cache_key] = CacheEntry(None, None)
-
-        cache_entry = self.cache[cache_key]
-        if (etag := cache_entry.etag) is not None:
+        cache_entry = self.cache.get(cache_key)
+        if cache_entry is not None and (etag := cache_entry.etag) is not None:
             headers.update({&#34;If-None-Match&#34;: etag})
 
         LOGGER.debug(
@@ -152,6 +149,9 @@ class CacheEntry:
             LOGGER.debug(&#34;RESPONSE headers: %s&#34;, dict(resp.headers))
             if resp.status == 304:  # 304 = not modified
                 LOGGER.debug(&#34;RESPONSE from cache&#34;)
+                if cache_entry is None:
+                    return None
+                self._cache_store(cache_key, cache_entry)
                 return cache_entry.result
 
             if 200 &lt;= resp.status &lt; 300:
@@ -159,9 +159,14 @@ class CacheEntry:
                     LOGGER.debug(&#34;RESPONSE as stream&#34;)
                     return resp.content
                 if application == &#34;json&#34;:
+                    body = await resp.read()
                     result = await resp.json()
-                    cache_entry.etag = resp.headers.get(&#34;Etag&#34;)
-                    cache_entry.result = result
+                    etag = resp.headers.get(&#34;Etag&#34;)
+                    if etag is not None and len(body) &lt;= CACHE_MAX_RESPONSE_SIZE:
+                        self._cache_store(cache_key, CacheEntry(etag, result))
+                    else:
+                        # don&#39;t keep revalidating an older version of this response
+                        self.cache.pop(cache_key, None)
                     LOGGER.debug(&#34;RESPONSE: %s&#34;, result)
                     return result
                 LOGGER.debug(&#34;RESPONSE as bytes&#34;)
@@ -189,7 +194,20 @@ class CacheEntry:
                 err.__class__.__name__,
                 err.__class__.__cause__,
             )
-            raise err</code></pre>
+            raise err
+
+    def _cache_store(self, cache_key: str, cache_entry: CacheEntry) -&gt; None:
+        &#34;&#34;&#34;Store an entry as most recently used and evict the least recently used.
+
+        Only JSON results with an ETag and within the size limit get an entry, so
+        If-None-Match is never sent for a result that is not kept. Entries are
+        replaced, never changed, so a request waiting for a 304 still has the result
+        it revalidates.
+        &#34;&#34;&#34;
+        self.cache.pop(cache_key, None)
+        self.cache[cache_key] = cache_entry
+        while len(self.cache) &gt; CACHE_MAX_ENTRIES:
+            del self.cache[next(iter(self.cache))]</code></pre>
 </details>
 <div class="desc"><p>immich api.</p>
 <p>Immich api init.</p></div>
@@ -239,11 +257,8 @@ def version(self) -&gt; ImmichServerVersion:
     url = f&#34;{self.base_url}/{end_point}&#34;
 
     cache_key = f&#34;{method}_{end_point}_{params}&#34;
-    if cache_key not in self.cache:
-        self.cache[cache_key] = CacheEntry(None, None)
-
-    cache_entry = self.cache[cache_key]
-    if (etag := cache_entry.etag) is not None:
+    cache_entry = self.cache.get(cache_key)
+    if cache_entry is not None and (etag := cache_entry.etag) is not None:
         headers.update({&#34;If-None-Match&#34;: etag})
 
     LOGGER.debug(
@@ -261,6 +276,9 @@ def version(self) -&gt; ImmichServerVersion:
         LOGGER.debug(&#34;RESPONSE headers: %s&#34;, dict(resp.headers))
         if resp.status == 304:  # 304 = not modified
             LOGGER.debug(&#34;RESPONSE from cache&#34;)
+            if cache_entry is None:
+                return None
+            self._cache_store(cache_key, cache_entry)
             return cache_entry.result
 
         if 200 &lt;= resp.status &lt; 300:
@@ -268,9 +286,14 @@ def version(self) -&gt; ImmichServerVersion:
                 LOGGER.debug(&#34;RESPONSE as stream&#34;)
                 return resp.content
             if application == &#34;json&#34;:
+                body = await resp.read()
                 result = await resp.json()
-                cache_entry.etag = resp.headers.get(&#34;Etag&#34;)
-                cache_entry.result = result
+                etag = resp.headers.get(&#34;Etag&#34;)
+                if etag is not None and len(body) &lt;= CACHE_MAX_RESPONSE_SIZE:
+                    self._cache_store(cache_key, CacheEntry(etag, result))
+                else:
+                    # don&#39;t keep revalidating an older version of this response
+                    self.cache.pop(cache_key, None)
                 LOGGER.debug(&#34;RESPONSE: %s&#34;, result)
                 return result
             LOGGER.debug(&#34;RESPONSE as bytes&#34;)
