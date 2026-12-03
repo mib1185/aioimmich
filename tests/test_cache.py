@@ -159,6 +159,20 @@ async def test_not_modified_keeps_polled_entry_cached(mock_aiointercept, mock_im
     assert sent["about"] == [None, etag, etag]
 
 
+async def test_not_modified_without_cached_entry(mock_aiointercept, mock_immich):
+    """Test a 304 for a request without cached entry returns no result."""
+
+    def about_callback(url: URL, **kwargs: Any) -> CallbackResult:
+        """Answer 304 although no If-None-Match was sent."""
+        assert kwargs["headers"].get("If-None-Match") is None
+        return CallbackResult(status=304, body=b"")
+
+    await _setup(mock_aiointercept, mock_immich, about_callback)
+
+    assert await mock_immich.api.async_do_request("server/about") is None
+    assert not mock_immich.api.cache
+
+
 async def test_binary_response_does_not_send_if_none_match(
     mock_aiointercept, mock_immich
 ):
