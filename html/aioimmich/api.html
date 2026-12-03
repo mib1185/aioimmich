@@ -160,8 +160,7 @@ class CacheEntry:
                     return resp.content
                 if application == &#34;json&#34;:
                     result = await resp.json()
-                    if cache_entry.etag is None:
-                        cache_entry.etag = resp.headers.get(&#34;Etag&#34;)
+                    cache_entry.etag = resp.headers.get(&#34;Etag&#34;)
                     cache_entry.result = result
                     LOGGER.debug(&#34;RESPONSE: %s&#34;, result)
                     return result
@@ -270,8 +269,7 @@ def version(self) -&gt; ImmichServerVersion:
                 return resp.content
             if application == &#34;json&#34;:
                 result = await resp.json()
-                if cache_entry.etag is None:
-                    cache_entry.etag = resp.headers.get(&#34;Etag&#34;)
+                cache_entry.etag = resp.headers.get(&#34;Etag&#34;)
                 cache_entry.result = result
                 LOGGER.debug(&#34;RESPONSE: %s&#34;, result)
                 return result
