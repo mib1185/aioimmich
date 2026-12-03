@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 from aiohttp import StreamReader
 from aiohttp.client import ClientSession
 
-from .const import CONNECT_ERRORS, LOGGER
+from .const import CACHE_MAX_ENTRIES, CACHE_MAX_RESPONSE_SIZE, CONNECT_ERRORS, LOGGER
 from .exceptions import (
     ImmichError,
     ImmichForbiddenError,
@@ -74,11 +74,8 @@ class ImmichApi:
         url = f"{self.base_url}/{end_point}"
 
         cache_key = f"{method}_{end_point}_{params}"
-        if cache_key not in self.cache:
-            self.cache[cache_key] = CacheEntry(None, None)
-
-        cache_entry = self.cache[cache_key]
-        if (etag := cache_entry.etag) is not None:
+        cache_entry = self.cache.get(cache_key)
+        if cache_entry is not None and (etag := cache_entry.etag) is not None:
             headers.update({"If-None-Match": etag})
 
         LOGGER.debug(
@@ -96,6 +93,9 @@ class ImmichApi:
             LOGGER.debug("RESPONSE headers: %s", dict(resp.headers))
             if resp.status == 304:  # 304 = not modified
                 LOGGER.debug("RESPONSE from cache")
+                if cache_entry is None:
+                    return None
+                self._cache_store(cache_key, cache_entry)
                 return cache_entry.result
 
             if 200 <= resp.status < 300:
@@ -103,10 +103,14 @@ class ImmichApi:
                     LOGGER.debug("RESPONSE as stream")
                     return resp.content
                 if application == "json":
+                    body = await resp.read()
                     result = await resp.json()
-                    if cache_entry.etag is None:
-                        cache_entry.etag = resp.headers.get("Etag")
-                    cache_entry.result = result
+                    etag = resp.headers.get("Etag")
+                    if etag is not None and len(body) <= CACHE_MAX_RESPONSE_SIZE:
+                        self._cache_store(cache_key, CacheEntry(etag, result))
+                    else:
+                        # don't keep revalidating an older version of this response
+                        self.cache.pop(cache_key, None)
                     LOGGER.debug("RESPONSE: %s", result)
                     return result
                 LOGGER.debug("RESPONSE as bytes")
@@ -135,6 +139,19 @@ class ImmichApi:
                 err.__class__.__cause__,
             )
             raise err
+
+    def _cache_store(self, cache_key: str, cache_entry: CacheEntry) -> None:
+        """Store an entry as most recently used and evict the least recently used.
+
+        Only JSON results with an ETag and within the size limit get an entry, so
+        If-None-Match is never sent for a result that is not kept. Entries are
+        replaced, never changed, so a request waiting for a 304 still has the result
+        it revalidates.
+        """
+        self.cache.pop(cache_key, None)
+        self.cache[cache_key] = cache_entry
+        while len(self.cache) > CACHE_MAX_ENTRIES:
+            del self.cache[next(iter(self.cache))]
 
 
 class ImmichSubApi:
