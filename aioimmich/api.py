@@ -104,8 +104,7 @@ class ImmichApi:
                     return resp.content
                 if application == "json":
                     result = await resp.json()
-                    if cache_entry.etag is None:
-                        cache_entry.etag = resp.headers.get("Etag")
+                    cache_entry.etag = resp.headers.get("Etag")
                     cache_entry.result = result
                     LOGGER.debug("RESPONSE: %s", result)
                     return result
