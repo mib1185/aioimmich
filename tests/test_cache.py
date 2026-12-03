@@ -20,9 +20,7 @@ from aioimmich.const import CACHE_MAX_ENTRIES, CACHE_MAX_RESPONSE_SIZE
 from .const import MOCK_DATA, MOCK_IMMICH_HOST
 
 BASE_URL = f"https://{MOCK_IMMICH_HOST}:2283/api"
-PERSON = json.loads(
-    MOCK_DATA["people/6176838a-ac5a-4d1f-9a35-91c591d962d8"]["body"]
-)
+PERSON = json.loads(MOCK_DATA["people/6176838a-ac5a-4d1f-9a35-91c591d962d8"]["body"])
 SERVER_ABOUT_BODY = MOCK_DATA["server/about"]["body"].encode()
 
 # more distinct requests than any sane cache limit
@@ -197,9 +195,7 @@ async def test_response_growing_over_size_limit_drops_entry(
 ):
     """Test the entry is dropped once the response grows over the size limit."""
     bodies = [SERVER_ABOUT_BODY, _about_body(CACHE_MAX_RESPONSE_SIZE + 1)]
-    sent = await _setup(
-        mock_aiointercept, mock_immich, about_body=lambda _: bodies[0]
-    )
+    sent = await _setup(mock_aiointercept, mock_immich, about_body=lambda _: bodies[0])
 
     await mock_immich.server.async_get_about_info()
     bodies.pop(0)
