@@ -309,6 +309,7 @@ MOCK_DATA: dict = {
     "assets/2e94c203-50aa-4ad2-8e29-56dd74e0eff4/thumbnail?size=fullsize&edited=false": {
         "status": 200,
         "body": b"abcdefabcdefabcdefabcdef",
+        "repeat": 2,
     },
     "assets/2e94c203-50aa-4ad2-8e29-56dd74e0eff4/thumbnail?size=thumbnail&edited=true": {
         "status": 200,

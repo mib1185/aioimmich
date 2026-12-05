@@ -10,6 +10,14 @@ from mashumaro import field_options
 from mashumaro.mixins.json import DataClassJSONMixin
 
 
+class AssetMediaSize(StrEnum):
+    """Asset media size."""
+
+    FULLSIZE = "fullsize"
+    PREVIEW = "preview"
+    THUMBNAIL = "thumbnail"
+
+
 class AssetType(StrEnum):
     """Asset type."""
 

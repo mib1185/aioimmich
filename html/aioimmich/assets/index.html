@@ -67,21 +67,28 @@ el.replaceWith(d);
     &#34;&#34;&#34;Immich assets api.&#34;&#34;&#34;
 
     async def async_view_asset(
-        self, asset_id: str, size: str = &#34;thumbnail&#34;, edited: bool = False
+        self,
+        asset_id: str,
+        size: AssetMediaSize = AssetMediaSize.THUMBNAIL,
+        edited: bool = False,
     ) -&gt; bytes:
         &#34;&#34;&#34;Get an assets thumbnail.
 
         Args:
             asset_id (str): id of the asset to be fetched
-            size (str): one of [`fullsize`, `preview`, `thumbnail`] size (default: `thumbnail`)
+            size (AssetMediaSize): size of the asset (default: `AssetMediaSize.THUMBNAIL`)
             edited (bool): return edited asset if available
+
+        Raises:
+            ValueError: if `size` is not a valid `AssetMediaSize`
 
         Returns:
             asset content as `bytes`
         &#34;&#34;&#34;
+        size = AssetMediaSize(size)
         result = await self.api.async_do_request(
             f&#34;assets/{asset_id}/thumbnail&#34;,
-            {&#34;size&#34;: size, &#34;edited&#34;: &#34;true&#34; if edited else &#34;false&#34;},
+            {&#34;size&#34;: size.value, &#34;edited&#34;: &#34;true&#34; if edited else &#34;false&#34;},
             application=&#34;octet-stream&#34;,
         )
         assert isinstance(result, bytes)
@@ -256,7 +263,7 @@ the video stream as <code>StreamReader</code></p></div>
 result of upload as <code>ImmichAssetUploadResponse</code></p></div>
 </dd>
 <dt id="aioimmich.assets.ImmichAssests.async_view_asset"><code class="name flex">
-<span>async def <span class="ident">async_view_asset</span></span>(<span>self, asset_id: str, size: str = 'thumbnail', edited: bool = False) ‑> bytes</span>
+<span>async def <span class="ident">async_view_asset</span></span>(<span>self,<br>asset_id: str,<br>size: <a title="aioimmich.assets.models.AssetMediaSize" href="models.html#aioimmich.assets.models.AssetMediaSize">AssetMediaSize</a> = thumbnail,<br>edited: bool = False) ‑> bytes</span>
 </code></dt>
 <dd>
 <details class="source">
@@ -264,21 +271,28 @@ result of upload as <code>ImmichAssetUploadResponse</code></p></div>
 <span>Expand source code</span>
 </summary>
 <pre><code class="python">async def async_view_asset(
-    self, asset_id: str, size: str = &#34;thumbnail&#34;, edited: bool = False
+    self,
+    asset_id: str,
+    size: AssetMediaSize = AssetMediaSize.THUMBNAIL,
+    edited: bool = False,
 ) -&gt; bytes:
     &#34;&#34;&#34;Get an assets thumbnail.
 
     Args:
         asset_id (str): id of the asset to be fetched
-        size (str): one of [`fullsize`, `preview`, `thumbnail`] size (default: `thumbnail`)
+        size (AssetMediaSize): size of the asset (default: `AssetMediaSize.THUMBNAIL`)
         edited (bool): return edited asset if available
+
+    Raises:
+        ValueError: if `size` is not a valid `AssetMediaSize`
 
     Returns:
         asset content as `bytes`
     &#34;&#34;&#34;
+    size = AssetMediaSize(size)
     result = await self.api.async_do_request(
         f&#34;assets/{asset_id}/thumbnail&#34;,
-        {&#34;size&#34;: size, &#34;edited&#34;: &#34;true&#34; if edited else &#34;false&#34;},
+        {&#34;size&#34;: size.value, &#34;edited&#34;: &#34;true&#34; if edited else &#34;false&#34;},
         application=&#34;octet-stream&#34;,
     )
     assert isinstance(result, bytes)
@@ -290,10 +304,14 @@ result of upload as <code>ImmichAssetUploadResponse</code></p></div>
 <dt>-----=</dt>
 <dt><strong><code>asset_id</code></strong> :&ensp;<code>str</code></dt>
 <dd>id of the asset to be fetched</dd>
-<dt><strong><code>size</code></strong> :&ensp;<code>str</code></dt>
-<dd>one of [<code>fullsize</code>, <code>preview</code>, <code>thumbnail</code>] size (default: <code>thumbnail</code>)</dd>
+<dt><strong><code>size</code></strong> :&ensp;<code>AssetMediaSize</code></dt>
+<dd>size of the asset (default: <code>AssetMediaSize.THUMBNAIL</code>)</dd>
 <dt><strong><code>edited</code></strong> :&ensp;<code>bool</code></dt>
 <dd>return edited asset if available</dd>
+<dt>Raises</dt>
+<dt>-----=</dt>
+<dt><code>ValueError</code></dt>
+<dd>if <code>size</code> is not a valid <code>AssetMediaSize</code></dd>
 </dl>
 <p>Returns
 -----=

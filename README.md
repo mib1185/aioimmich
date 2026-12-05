@@ -52,6 +52,7 @@ if __name__ == "__main__":
 import asyncio
 import aiohttp
 from aioimmich import Immich
+from aioimmich.assets.models import AssetMediaSize
 
 
 async def main():
@@ -59,7 +60,9 @@ async def main():
         immich = Immich(session, "<API-KEY>", "<IMMICH-IP>")
         await immich.async_setup()
 
-        asset_bytes = await immich.assets.async_view_asset("<ASSET-ID>", size="fullsize")
+        asset_bytes = await immich.assets.async_view_asset(
+            "<ASSET-ID>", size=AssetMediaSize.FULLSIZE
+        )
         with open(f"my_nice_picture.jpg", "wb") as fh:
             fh.write(asset_bytes)
 
