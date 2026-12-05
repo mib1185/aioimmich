@@ -9,7 +9,7 @@ from syrupy.assertion import SnapshotAssertion
 
 from aioimmich.assets.models import AssetType
 
-from .const import MOCK_IMMICH_HOST
+from .const import MOCK_DATA_ALBUM_1_ASSETS, MOCK_IMMICH_HOST
 
 
 async def test_get_all_assets(
@@ -27,6 +27,34 @@ async def test_get_all_assets(
     )
     assert len(assets) == 4
     assert assets == snapshot
+
+
+async def test_get_all_assets_v4(mock_immich_with_data, mock_aiointercept):
+    """Test async_get_all with api v4 (no `resized` property)."""
+    mock_aiointercept.get(
+        f"https://{MOCK_IMMICH_HOST}:2283/api/server/version",
+        status=200,
+        body=json.dumps({"major": 4, "minor": 0, "patch": 0}),
+        repeat=2,
+    )
+    mock_aiointercept.post(
+        f"https://{MOCK_IMMICH_HOST}:2283/api/search/metadata",
+        body=json.dumps(
+            {
+                "assets": {
+                    "items": [
+                        {k: v for k, v in asset.items() if k != "resized"}
+                        for asset in MOCK_DATA_ALBUM_1_ASSETS
+                    ],
+                    "nextPage": None,
+                }
+            }
+        ),
+    )
+    api = await mock_immich_with_data()
+    assets = await api.search.async_get_all()
+    assert len(assets) == 4
+    assert all(asset.resized is None for asset in assets)
 
 
 async def test_get_all_favorite_assets(

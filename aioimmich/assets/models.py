@@ -98,7 +98,6 @@ class ImmichAsset(DataClassJSONMixin):
     original_path: str = field(metadata=field_options(alias="originalPath"))
     owner_id: str = field(metadata=field_options(alias="ownerId"))
     people: list  # TODO: proper dataclass necessary
-    resized: bool
     thumbhash: str
     updated_at: datetime = field(metadata=field_options(alias="updatedAt"))
 
@@ -124,6 +123,9 @@ class ImmichAsset(DataClassJSONMixin):
     original_mime_type: str | None = field(
         metadata=field_options(alias="originalMimeType"), default=None
     )
+    resized: bool | None = field(
+        default=None
+    )  # This property was deprecated in v3 and removed in v4.0.0
     visibility: str | None = field(default=None)
 
 

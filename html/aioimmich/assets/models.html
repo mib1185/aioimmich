@@ -268,7 +268,7 @@ class ExifInfo(DataClassJSONMixin):
 </dd>
 <dt id="aioimmich.assets.models.ImmichAsset"><code class="flex name class">
 <span>class <span class="ident">ImmichAsset</span></span>
-<span>(</span><span>asset_id: str,<br>asset_type: <a title="aioimmich.assets.models.AssetType" href="#aioimmich.assets.models.AssetType">AssetType</a>,<br>checksum: str,<br>duration: str,<br>file_created_at: datetime,<br>file_modified_at: datetime,<br>has_metadata: bool,<br>is_archived: bool,<br>is_favorite: bool,<br>is_offline: bool,<br>is_trashed: bool,<br>local_datetime: datetime,<br>original_file_name: str,<br>original_path: str,<br>owner_id: str,<br>people: list,<br>resized: bool,<br>thumbhash: str,<br>updated_at: datetime,<br>device_asset_id: str | None = None,<br>device_id: str | None = None,<br>duplicate_id: str | None = None,<br>exif_info: <a title="aioimmich.assets.models.ExifInfo" href="#aioimmich.assets.models.ExifInfo">ExifInfo</a> | None = None,<br>library_id: str | None = None,<br>live_photo_video_id: str | None = None,<br>original_mime_type: str | None = None,<br>visibility: str | None = None)</span>
+<span>(</span><span>asset_id: str,<br>asset_type: <a title="aioimmich.assets.models.AssetType" href="#aioimmich.assets.models.AssetType">AssetType</a>,<br>checksum: str,<br>duration: str,<br>file_created_at: datetime,<br>file_modified_at: datetime,<br>has_metadata: bool,<br>is_archived: bool,<br>is_favorite: bool,<br>is_offline: bool,<br>is_trashed: bool,<br>local_datetime: datetime,<br>original_file_name: str,<br>original_path: str,<br>owner_id: str,<br>people: list,<br>thumbhash: str,<br>updated_at: datetime,<br>device_asset_id: str | None = None,<br>device_id: str | None = None,<br>duplicate_id: str | None = None,<br>exif_info: <a title="aioimmich.assets.models.ExifInfo" href="#aioimmich.assets.models.ExifInfo">ExifInfo</a> | None = None,<br>library_id: str | None = None,<br>live_photo_video_id: str | None = None,<br>original_mime_type: str | None = None,<br>resized: bool | None = None,<br>visibility: str | None = None)</span>
 </code></dt>
 <dd>
 <details class="source">
@@ -296,7 +296,6 @@ class ImmichAsset(DataClassJSONMixin):
     original_path: str = field(metadata=field_options(alias=&#34;originalPath&#34;))
     owner_id: str = field(metadata=field_options(alias=&#34;ownerId&#34;))
     people: list  # TODO: proper dataclass necessary
-    resized: bool
     thumbhash: str
     updated_at: datetime = field(metadata=field_options(alias=&#34;updatedAt&#34;))
 
@@ -322,6 +321,9 @@ class ImmichAsset(DataClassJSONMixin):
     original_mime_type: str | None = field(
         metadata=field_options(alias=&#34;originalMimeType&#34;), default=None
     )
+    resized: bool | None = field(
+        default=None
+    )  # This property was deprecated in v3 and removed in v4.0.0
     visibility: str | None = field(default=None)</code></pre>
 </details>
 <div class="desc"><p>Representation of an immich asset.</p></div>
@@ -433,7 +435,7 @@ class ImmichAsset(DataClassJSONMixin):
 <dd>
 <div class="desc"></div>
 </dd>
-<dt id="aioimmich.assets.models.ImmichAsset.resized"><code class="name">var <span class="ident">resized</span> : bool</code></dt>
+<dt id="aioimmich.assets.models.ImmichAsset.resized"><code class="name">var <span class="ident">resized</span> : bool | None</code></dt>
 <dd>
 <div class="desc"></div>
 </dd>
