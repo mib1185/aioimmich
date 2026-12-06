@@ -47,6 +47,46 @@ el.replaceWith(d);
 <section>
 <h2 class="section-title" id="header-classes">Classes</h2>
 <dl>
+<dt id="aioimmich.assets.models.AssetMediaSize"><code class="flex name class">
+<span>class <span class="ident">AssetMediaSize</span></span>
+<span>(</span><span>*args, **kwds)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class AssetMediaSize(StrEnum):
+    &#34;&#34;&#34;Asset media size.&#34;&#34;&#34;
+
+    FULLSIZE = &#34;fullsize&#34;
+    PREVIEW = &#34;preview&#34;
+    THUMBNAIL = &#34;thumbnail&#34;</code></pre>
+</details>
+<div class="desc"><p>Asset media size.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li>enum.StrEnum</li>
+<li>builtins.str</li>
+<li>enum.ReprEnum</li>
+<li>enum.Enum</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="aioimmich.assets.models.AssetMediaSize.FULLSIZE"><code class="name">var <span class="ident">FULLSIZE</span></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="aioimmich.assets.models.AssetMediaSize.PREVIEW"><code class="name">var <span class="ident">PREVIEW</span></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="aioimmich.assets.models.AssetMediaSize.THUMBNAIL"><code class="name">var <span class="ident">THUMBNAIL</span></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
 <dt id="aioimmich.assets.models.AssetType"><code class="flex name class">
 <span>class <span class="ident">AssetType</span></span>
 <span>(</span><span>*args, **kwds)</span>
@@ -268,7 +308,7 @@ class ExifInfo(DataClassJSONMixin):
 </dd>
 <dt id="aioimmich.assets.models.ImmichAsset"><code class="flex name class">
 <span>class <span class="ident">ImmichAsset</span></span>
-<span>(</span><span>asset_id: str,<br>asset_type: <a title="aioimmich.assets.models.AssetType" href="#aioimmich.assets.models.AssetType">AssetType</a>,<br>checksum: str,<br>duration: str,<br>file_created_at: datetime,<br>file_modified_at: datetime,<br>has_metadata: bool,<br>is_archived: bool,<br>is_favorite: bool,<br>is_offline: bool,<br>is_trashed: bool,<br>local_datetime: datetime,<br>original_file_name: str,<br>original_path: str,<br>owner_id: str,<br>people: list,<br>resized: bool,<br>thumbhash: str,<br>updated_at: datetime,<br>device_asset_id: str | None = None,<br>device_id: str | None = None,<br>duplicate_id: str | None = None,<br>exif_info: <a title="aioimmich.assets.models.ExifInfo" href="#aioimmich.assets.models.ExifInfo">ExifInfo</a> | None = None,<br>library_id: str | None = None,<br>live_photo_video_id: str | None = None,<br>original_mime_type: str | None = None,<br>visibility: str | None = None)</span>
+<span>(</span><span>asset_id: str,<br>asset_type: <a title="aioimmich.assets.models.AssetType" href="#aioimmich.assets.models.AssetType">AssetType</a>,<br>checksum: str,<br>duration: str,<br>file_created_at: datetime,<br>file_modified_at: datetime,<br>has_metadata: bool,<br>is_archived: bool,<br>is_favorite: bool,<br>is_offline: bool,<br>is_trashed: bool,<br>local_datetime: datetime,<br>original_file_name: str,<br>original_path: str,<br>owner_id: str,<br>people: list,<br>thumbhash: str,<br>updated_at: datetime,<br>device_asset_id: str | None = None,<br>device_id: str | None = None,<br>duplicate_id: str | None = None,<br>exif_info: <a title="aioimmich.assets.models.ExifInfo" href="#aioimmich.assets.models.ExifInfo">ExifInfo</a> | None = None,<br>library_id: str | None = None,<br>live_photo_video_id: str | None = None,<br>original_mime_type: str | None = None,<br>resized: bool | None = None,<br>visibility: str | None = None)</span>
 </code></dt>
 <dd>
 <details class="source">
@@ -296,7 +336,6 @@ class ImmichAsset(DataClassJSONMixin):
     original_path: str = field(metadata=field_options(alias=&#34;originalPath&#34;))
     owner_id: str = field(metadata=field_options(alias=&#34;ownerId&#34;))
     people: list  # TODO: proper dataclass necessary
-    resized: bool
     thumbhash: str
     updated_at: datetime = field(metadata=field_options(alias=&#34;updatedAt&#34;))
 
@@ -322,6 +361,9 @@ class ImmichAsset(DataClassJSONMixin):
     original_mime_type: str | None = field(
         metadata=field_options(alias=&#34;originalMimeType&#34;), default=None
     )
+    resized: bool | None = field(
+        default=None
+    )  # This property was deprecated in v3 and removed in v4.0.0
     visibility: str | None = field(default=None)</code></pre>
 </details>
 <div class="desc"><p>Representation of an immich asset.</p></div>
@@ -433,7 +475,7 @@ class ImmichAsset(DataClassJSONMixin):
 <dd>
 <div class="desc"></div>
 </dd>
-<dt id="aioimmich.assets.models.ImmichAsset.resized"><code class="name">var <span class="ident">resized</span> : bool</code></dt>
+<dt id="aioimmich.assets.models.ImmichAsset.resized"><code class="name">var <span class="ident">resized</span> : bool | None</code></dt>
 <dd>
 <div class="desc"></div>
 </dd>
@@ -567,6 +609,14 @@ class ImmichAssetUploadResponse(DataClassJSONMixin):
 </li>
 <li><h3><a href="#header-classes">Classes</a></h3>
 <ul>
+<li>
+<h4><code><a title="aioimmich.assets.models.AssetMediaSize" href="#aioimmich.assets.models.AssetMediaSize">AssetMediaSize</a></code></h4>
+<ul class="">
+<li><code><a title="aioimmich.assets.models.AssetMediaSize.FULLSIZE" href="#aioimmich.assets.models.AssetMediaSize.FULLSIZE">FULLSIZE</a></code></li>
+<li><code><a title="aioimmich.assets.models.AssetMediaSize.PREVIEW" href="#aioimmich.assets.models.AssetMediaSize.PREVIEW">PREVIEW</a></code></li>
+<li><code><a title="aioimmich.assets.models.AssetMediaSize.THUMBNAIL" href="#aioimmich.assets.models.AssetMediaSize.THUMBNAIL">THUMBNAIL</a></code></li>
+</ul>
+</li>
 <li>
 <h4><code><a title="aioimmich.assets.models.AssetType" href="#aioimmich.assets.models.AssetType">AssetType</a></code></h4>
 <ul class="">

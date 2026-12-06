@@ -9,7 +9,7 @@ import aiofiles
 from aiohttp import MultipartWriter, StreamReader, hdrs
 
 from ..api import ImmichSubApi
-from .models import ImmichAssetUploadResponse
+from .models import AssetMediaSize, ImmichAssetUploadResponse
 
 
 async def _file_sender(file: str) -> AsyncIterator[bytes]:
@@ -24,21 +24,28 @@ class ImmichAssests(ImmichSubApi):
     """Immich assets api."""
 
     async def async_view_asset(
-        self, asset_id: str, size: str = "thumbnail", edited: bool = False
+        self,
+        asset_id: str,
+        size: AssetMediaSize = AssetMediaSize.THUMBNAIL,
+        edited: bool = False,
     ) -> bytes:
         """Get an assets thumbnail.
 
         Args:
             asset_id (str): id of the asset to be fetched
-            size (str): one of [`fullsize`, `preview`, `thumbnail`] size (default: `thumbnail`)
+            size (AssetMediaSize): size of the asset (default: `AssetMediaSize.THUMBNAIL`)
             edited (bool): return edited asset if available
+
+        Raises:
+            ValueError: if `size` is not a valid `AssetMediaSize`
 
         Returns:
             asset content as `bytes`
         """
+        size = AssetMediaSize(size)
         result = await self.api.async_do_request(
             f"assets/{asset_id}/thumbnail",
-            {"size": size, "edited": "true" if edited else "false"},
+            {"size": size.value, "edited": "true" if edited else "false"},
             application="octet-stream",
         )
         assert isinstance(result, bytes)
