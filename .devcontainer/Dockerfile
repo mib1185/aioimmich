@@ -1,2 +1,10 @@
+FROM ghcr.io/astral-sh/uv:0.13.7 AS uv
 FROM mcr.microsoft.com/devcontainers/base:trixie
-COPY --from=ghcr.io/astral-sh/uv:0.13.7 /uv /uvx /usr/local/bin/
+
+ARG PYTHON_VERSION=3.13
+
+COPY --from=uv /uv /uvx /usr/local/bin/
+
+USER vscode
+ENV PATH="/home/vscode/.local/bin:${PATH}"
+RUN uv python install "${PYTHON_VERSION}" --default --no-cache
