@@ -75,3 +75,39 @@ jobs:
         uses: codecov/codecov-action@v7
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+
+  dependabot-auto-merge:
+    name: Dependabot auto-merge
+    runs-on: ubuntu-latest
+    needs: [prek, pytest, codecov]
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      PR_URL: ${{ github.event.pull_request.html_url }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      # Fails unless the head commit is authored by dependabot[bot]
+      # and carries a verified signature.
+      - name: Verify Dependabot commit
+        id: metadata
+        uses: dependabot/fetch-metadata@v3.1.0
+
+      # fetch-metadata only inspects the head commit, so make sure
+      # nobody added commits underneath it.
+      - name: Ensure PR consists of a single commit
+        run: |
+          commits=$(gh pr view "$PR_URL" --json commits --jq '.commits | length')
+          if [ "$commits" -ne 1 ]; then
+            echo "::error::Expected 1 commit, found $commits. Not merging."
+            exit 1
+          fi
+
+      - name: Approve PR
+        run: gh pr review --approve "$PR_URL"
+
+      # Only merge the exact commit that was tested above.
+      - name: Merge PR (squash)
+        run: gh pr merge --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
