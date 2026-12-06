@@ -14,7 +14,7 @@ breaking changes may occure at every time.
 
 ## Requirements
 
-- Python >= 3.11
+- Python >= 3.13
 - aiohttp
 
 ## Installation
