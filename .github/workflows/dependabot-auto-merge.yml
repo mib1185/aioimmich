@@ -1,0 +1,46 @@
+name: Dependabot auto-merge
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    name: Auto-merge
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    env:
+      PR_URL: ${{ github.event.pull_request.html_url }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      # Fails unless the head commit is authored by dependabot[bot]
+      # and carries a verified signature.
+      - name: Verify Dependabot commit
+        id: metadata
+        uses: dependabot/fetch-metadata@v3.1.0
+
+      # fetch-metadata only inspects the head commit, so make sure
+      # nobody added commits underneath it.
+      - name: Ensure PR consists of a single commit
+        run: |
+          commits=$(gh pr view "$PR_URL" --json commits --jq '.commits | length')
+          if [ "$commits" -ne 1 ]; then
+            echo "::error::Expected 1 commit, found $commits. Not auto-merging."
+            exit 1
+          fi
+
+      - name: Approve PR
+        run: gh pr review --approve "$PR_URL"
+
+      - name: Enable auto-merge (squash)
+        run: gh pr merge --auto --squash "$PR_URL"
+
+      # Auto-merge enabled by an earlier run stays on when someone
+      # else pushes to the branch, so switch it off when checks fail.
+      - name: Disable auto-merge
+        if: failure()
+        run: gh pr merge --disable-auto "$PR_URL"
