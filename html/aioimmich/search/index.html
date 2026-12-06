@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
-<meta name="generator" content="pdoc3 0.11.6">
+<meta name="generator" content="pdoc3 0.11.7.dev16+gb8b7748a9">
 <title>aioimmich.search API documentation</title>
 <meta name="description" content="aioimmich search api.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/sanitize.min.css" integrity="sha512-y1dtMcuvtTMJc1yPgEqF0ZjQbhnc/bFhyvIyVNb9Zk5mIGtqVaAB1Ttl28su8AvFMOY0EwRbAe+HCLqj6W7/KA==" crossorigin>
@@ -301,17 +301,15 @@ el.replaceWith(d);
     return await self._async_search_assets(page_size=page_size, max_pages=max_pages)</code></pre>
 </details>
 <div class="desc"><p>Get all assets.</p>
+<h2 id="args">Args</h2>
 <dl>
-<dt>Args</dt>
-<dt>-----=</dt>
 <dt><strong><code>page_size</code></strong> :&ensp;<code>int</code></dt>
 <dd>assets per page</dd>
 <dt><strong><code>max_pages</code></strong> :&ensp;<code>int</code></dt>
 <dd>maximum number of pages to return</dd>
 </dl>
-<p>Returns
------=
-a list of <code>ImmichAsset</code></p></div>
+<h2 id="returns">Returns</h2>
+<p>a list of <code>ImmichAsset</code></p></div>
 </dd>
 <dt id="aioimmich.search.ImmichSearch.async_get_all_by_album_ids"><code class="name flex">
 <span>async def <span class="ident">async_get_all_by_album_ids</span></span>(<span>self, album_ids: list[str], page_size: int = 100, max_pages: int = 20) ‑> list[<a title="aioimmich.assets.models.ImmichAsset" href="../assets/models.html#aioimmich.assets.models.ImmichAsset">ImmichAsset</a>]</span>
@@ -349,9 +347,8 @@ a list of <code>ImmichAsset</code></p></div>
     )</code></pre>
 </details>
 <div class="desc"><p>Get all assets for given album ids.</p>
+<h2 id="args">Args</h2>
 <dl>
-<dt>Args</dt>
-<dt>-----=</dt>
 <dt><strong><code>album_ids</code></strong> :&ensp;<code>list[str]</code></dt>
 <dd>filter to list of albumIds</dd>
 <dt><strong><code>page_size</code></strong> :&ensp;<code>int</code></dt>
@@ -359,9 +356,8 @@ a list of <code>ImmichAsset</code></p></div>
 <dt><strong><code>max_pages</code></strong> :&ensp;<code>int</code></dt>
 <dd>maximum number of pages to return</dd>
 </dl>
-<p>Returns
------=
-a list of <code>ImmichAsset</code></p></div>
+<h2 id="returns">Returns</h2>
+<p>a list of <code>ImmichAsset</code></p></div>
 </dd>
 <dt id="aioimmich.search.ImmichSearch.async_get_all_by_person_ids"><code class="name flex">
 <span>async def <span class="ident">async_get_all_by_person_ids</span></span>(<span>self, person_ids: list[str], page_size: int = 100, max_pages: int = 20) ‑> list[<a title="aioimmich.assets.models.ImmichAsset" href="../assets/models.html#aioimmich.assets.models.ImmichAsset">ImmichAsset</a>]</span>
@@ -389,9 +385,8 @@ a list of <code>ImmichAsset</code></p></div>
     )</code></pre>
 </details>
 <div class="desc"><p>Get all assets for given person ids.</p>
+<h2 id="args">Args</h2>
 <dl>
-<dt>Args</dt>
-<dt>-----=</dt>
 <dt><strong><code>person_ids</code></strong> :&ensp;<code>list[str]</code></dt>
 <dd>filter to list of personIds</dd>
 <dt><strong><code>page_size</code></strong> :&ensp;<code>int</code></dt>
@@ -399,9 +394,8 @@ a list of <code>ImmichAsset</code></p></div>
 <dt><strong><code>max_pages</code></strong> :&ensp;<code>int</code></dt>
 <dd>maximum number of pages to return</dd>
 </dl>
-<p>Returns
------=
-a list of <code>ImmichAsset</code></p></div>
+<h2 id="returns">Returns</h2>
+<p>a list of <code>ImmichAsset</code></p></div>
 </dd>
 <dt id="aioimmich.search.ImmichSearch.async_get_all_by_tag_ids"><code class="name flex">
 <span>async def <span class="ident">async_get_all_by_tag_ids</span></span>(<span>self, tag_ids: list[str], page_size: int = 100, max_pages: int = 20) ‑> list[<a title="aioimmich.assets.models.ImmichAsset" href="../assets/models.html#aioimmich.assets.models.ImmichAsset">ImmichAsset</a>]</span>
@@ -429,9 +423,8 @@ a list of <code>ImmichAsset</code></p></div>
     )</code></pre>
 </details>
 <div class="desc"><p>Get all assets for given tag ids.</p>
+<h2 id="args">Args</h2>
 <dl>
-<dt>Args</dt>
-<dt>-----=</dt>
 <dt><strong><code>tag_ids</code></strong> :&ensp;<code>list[str]</code></dt>
 <dd>filter to list of tagIds</dd>
 <dt><strong><code>page_size</code></strong> :&ensp;<code>int</code></dt>
@@ -439,9 +432,8 @@ a list of <code>ImmichAsset</code></p></div>
 <dt><strong><code>max_pages</code></strong> :&ensp;<code>int</code></dt>
 <dd>maximum number of pages to return</dd>
 </dl>
-<p>Returns
------=
-a list of <code>ImmichAsset</code></p></div>
+<h2 id="returns">Returns</h2>
+<p>a list of <code>ImmichAsset</code></p></div>
 </dd>
 <dt id="aioimmich.search.ImmichSearch.async_get_all_favorites"><code class="name flex">
 <span>async def <span class="ident">async_get_all_favorites</span></span>(<span>self, page_size: int = 100, max_pages: int = 20) ‑> list[<a title="aioimmich.assets.models.ImmichAsset" href="../assets/models.html#aioimmich.assets.models.ImmichAsset">ImmichAsset</a>]</span>
@@ -468,17 +460,15 @@ a list of <code>ImmichAsset</code></p></div>
     )</code></pre>
 </details>
 <div class="desc"><p>Get all favorite assets.</p>
+<h2 id="args">Args</h2>
 <dl>
-<dt>Args</dt>
-<dt>-----=</dt>
 <dt><strong><code>page_size</code></strong> :&ensp;<code>int</code></dt>
 <dd>assets per page</dd>
 <dt><strong><code>max_pages</code></strong> :&ensp;<code>int</code></dt>
 <dd>maximum number of pages to return</dd>
 </dl>
-<p>Returns
------=
-a list of <code>ImmichAsset</code></p></div>
+<h2 id="returns">Returns</h2>
+<p>a list of <code>ImmichAsset</code></p></div>
 </dd>
 <dt id="aioimmich.search.ImmichSearch.async_search_persons"><code class="name flex">
 <span>async def <span class="ident">async_search_persons</span></span>(<span>self, name: str) ‑> list[<a title="aioimmich.people.models.ImmichPerson" href="../people/models.html#aioimmich.people.models.ImmichPerson">ImmichPerson</a>]</span>
@@ -503,15 +493,13 @@ a list of <code>ImmichAsset</code></p></div>
     return [ImmichPerson.from_dict(person) for person in result]</code></pre>
 </details>
 <div class="desc"><p>Search for persons by name.</p>
+<h2 id="args">Args</h2>
 <dl>
-<dt>Args</dt>
-<dt>-----=</dt>
 <dt><strong><code>name</code></strong> :&ensp;<code>str</code></dt>
 <dd>Person name to search for</dd>
 </dl>
-<p>Returns
------=
-a list of <code>ImmichPerson</code></p></div>
+<h2 id="returns">Returns</h2>
+<p>a list of <code>ImmichPerson</code></p></div>
 </dd>
 <dt id="aioimmich.search.ImmichSearch.async_smart_search"><code class="name flex">
 <span>async def <span class="ident">async_smart_search</span></span>(<span>self,<br>query: str,<br>page_size: int = 100,<br>max_pages: int = 20,<br>asset_type: <a title="aioimmich.assets.models.AssetType" href="../assets/models.html#aioimmich.assets.models.AssetType">AssetType</a> | None = None,<br>album_ids: list[str] | None = None,<br>person_ids: list[str] | None = None,<br>tag_ids: list[str] | None = None,<br>is_favorite: bool | None = None,<br>is_not_in_album: bool | None = None) ‑> list[<a title="aioimmich.assets.models.ImmichAsset" href="../assets/models.html#aioimmich.assets.models.ImmichAsset">ImmichAsset</a>]</span>
@@ -580,9 +568,8 @@ a list of <code>ImmichPerson</code></p></div>
     return results</code></pre>
 </details>
 <div class="desc"><p>Perform a smart search for assets by using machine learning vectors to determine relevance.</p>
+<h2 id="args">Args</h2>
 <dl>
-<dt>Args</dt>
-<dt>-----=</dt>
 <dt><strong><code>query</code></strong> :&ensp;<code>str</code></dt>
 <dd>Natural language search query</dd>
 <dt><strong><code>page_size</code></strong> :&ensp;<code>int</code></dt>
@@ -602,9 +589,8 @@ a list of <code>ImmichPerson</code></p></div>
 <dt><strong><code>is_not_in_album</code></strong> :&ensp;<code>bool | None</code></dt>
 <dd>filter assets not in any album</dd>
 </dl>
-<p>Returns
------=
-a list of <code>ImmichAsset</code></p></div>
+<h2 id="returns">Returns</h2>
+<p>a list of <code>ImmichAsset</code></p></div>
 </dd>
 </dl>
 </dd>
@@ -641,7 +627,7 @@ a list of <code>ImmichAsset</code></p></div>
 </nav>
 </main>
 <footer id="footer">
-<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.11.6</a>.</p>
+<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.11.7.dev16+gb8b7748a9</a>.</p>
 </footer>
 </body>
 </html>
