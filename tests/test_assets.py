@@ -6,9 +6,12 @@ import pytest
 
 from aioimmich.assets.models import (
     AssetMediaSize,
+    ImmichAsset,
     ImmichAssetUploadResponse,
     UploadStatus,
 )
+
+from .const import MOCK_DATA_ALBUM_1_ASSETS
 
 
 async def test_view_asset(mock_immich_with_data):
@@ -72,3 +75,23 @@ async def test_upload_asset(mock_immich_with_data, mock_aiointercept, tmp_path):
     assert isinstance(result, ImmichAssetUploadResponse)
     assert result.asset_id == "abcdef-0123456789"
     assert result.status is UploadStatus.CREATED
+
+
+@pytest.mark.parametrize(
+    ("duration", "expected"),
+    [
+        # immich v3+ returns milliseconds or `null` for still images
+        (5500, 5500),
+        (None, None),
+        # immich < v3 returns a string
+        ("0:00:00.00000", None),
+        ("0:00:05.50000", 5500),
+        ("00:01:02.345", 62345),
+        ("1:00:00.000000", 3600000),
+        ("invalid", None),
+    ],
+)
+def test_asset_duration(duration: int | str | None, expected: int | None):
+    """Test that the asset duration is converted into milliseconds."""
+    asset = ImmichAsset.from_dict({**MOCK_DATA_ALBUM_1_ASSETS[0], "duration": duration})
+    assert asset.duration == expected

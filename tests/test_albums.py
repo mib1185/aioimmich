@@ -8,7 +8,7 @@ from syrupy.assertion import SnapshotAssertion
 
 from aioimmich.albums.models import ImmichAddAssetsToAlbumResponse, ImmichAlbum
 
-from .const import MOCK_IMMICH_HOST
+from .const import MOCK_DATA_ALBUM_2, MOCK_IMMICH_HOST
 
 
 async def test_get_all_albums_v2(
@@ -97,3 +97,29 @@ async def test_add_assets_to_album(mock_immich_with_data, mock_aiointercept):
     assert result[0] == ImmichAddAssetsToAlbumResponse.from_dict(
         {"id": "abcdef-0123456789", "success": False, "error": "duplicate"}
     )
+
+
+async def test_get_album_info_v4(mock_immich_with_data, mock_aiointercept):
+    """Test async_get_album_info with api v4 (nullable owner fields)."""
+    mock_aiointercept.get(
+        f"https://{MOCK_IMMICH_HOST}:2283/api/albums/{MOCK_DATA_ALBUM_2['id']}",
+        status=200,
+        body=json.dumps(
+            {
+                **MOCK_DATA_ALBUM_2,
+                "description": None,
+                "owner": {
+                    **MOCK_DATA_ALBUM_2["owner"],
+                    "name": None,
+                    "profileImagePath": None,
+                },
+            }
+        ),
+    )
+    api = await mock_immich_with_data()
+    album = await api.albums.async_get_album_info(MOCK_DATA_ALBUM_2["id"])
+
+    assert isinstance(album, ImmichAlbum)
+    assert album.owner is not None
+    assert album.owner.name is None
+    assert album.owner.profile_image_path is None

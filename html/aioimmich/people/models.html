@@ -49,7 +49,7 @@ el.replaceWith(d);
 <dl>
 <dt id="aioimmich.people.models.ImmichPerson"><code class="flex name class">
 <span>class <span class="ident">ImmichPerson</span></span>
-<span>(</span><span>person_id: str,<br>is_hidden: bool | None,<br>name: str,<br>thumbnail_path: str,<br>birth_date: datetime | None = None,<br>color: str | None = None,<br>is_favorite: bool | None = None,<br>updated_at: datetime | None = None)</span>
+<span>(</span><span>person_id: str,<br>is_hidden: bool | None,<br>name: str | None,<br>thumbnail_path: str | None,<br>birth_date: datetime | None = None,<br>color: str | None = None,<br>is_favorite: bool | None = None,<br>updated_at: datetime | None = None)</span>
 </code></dt>
 <dd>
 <details class="source">
@@ -63,8 +63,8 @@ class ImmichPerson(DataClassJSONMixin):
     # non-default parameters
     person_id: str = field(metadata=field_options(alias=&#34;id&#34;))
     is_hidden: bool | None = field(metadata=field_options(alias=&#34;isHidden&#34;))
-    name: str
-    thumbnail_path: str = field(metadata=field_options(alias=&#34;thumbnailPath&#34;))
+    name: str | None
+    thumbnail_path: str | None = field(metadata=field_options(alias=&#34;thumbnailPath&#34;))
 
     # default parameters
     birth_date: datetime | None = field(
@@ -111,7 +111,7 @@ class ImmichPerson(DataClassJSONMixin):
 <dd>
 <div class="desc"></div>
 </dd>
-<dt id="aioimmich.people.models.ImmichPerson.name"><code class="name">var <span class="ident">name</span> : str</code></dt>
+<dt id="aioimmich.people.models.ImmichPerson.name"><code class="name">var <span class="ident">name</span> : str | None</code></dt>
 <dd>
 <div class="desc"></div>
 </dd>
@@ -119,7 +119,7 @@ class ImmichPerson(DataClassJSONMixin):
 <dd>
 <div class="desc"></div>
 </dd>
-<dt id="aioimmich.people.models.ImmichPerson.thumbnail_path"><code class="name">var <span class="ident">thumbnail_path</span> : str</code></dt>
+<dt id="aioimmich.people.models.ImmichPerson.thumbnail_path"><code class="name">var <span class="ident">thumbnail_path</span> : str | None</code></dt>
 <dd>
 <div class="desc"></div>
 </dd>

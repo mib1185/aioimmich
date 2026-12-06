@@ -16,8 +16,8 @@ class ImmichPerson(DataClassJSONMixin):
     # non-default parameters
     person_id: str = field(metadata=field_options(alias="id"))
     is_hidden: bool | None = field(metadata=field_options(alias="isHidden"))
-    name: str
-    thumbnail_path: str = field(metadata=field_options(alias="thumbnailPath"))
+    name: str | None
+    thumbnail_path: str | None = field(metadata=field_options(alias="thumbnailPath"))
 
     # default parameters
     birth_date: datetime | None = field(
