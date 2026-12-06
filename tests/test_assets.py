@@ -84,7 +84,7 @@ async def test_upload_asset(mock_immich_with_data, mock_aiointercept, tmp_path):
         (5500, 5500),
         (None, None),
         # immich < v3 returns a string
-        ("0:00:00.00000", 0),
+        ("0:00:00.00000", None),
         ("0:00:05.50000", 5500),
         ("00:01:02.345", 62345),
         ("1:00:00.000000", 3600000),

@@ -39,15 +39,19 @@ def _duration_to_ms(value: int | str | None) -> int | None:
     """Convert an asset duration into milliseconds.
 
     Immich v3+ returns the duration as milliseconds (`null` for still images),
-    while older versions return it as a string like `0:00:05.50000`.
+    while older versions return it as a string like `0:00:05.50000`
+    (`0:00:00.00000` for still images).
     """
     if value is None or isinstance(value, int):
         return value
     try:
         hours, minutes, seconds = value.split(":")
-        return round((int(hours) * 3600 + int(minutes) * 60 + float(seconds)) * 1000)
+        duration = round(
+            (int(hours) * 3600 + int(minutes) * 60 + float(seconds)) * 1000
+        )
     except ValueError:
         return None
+    return duration or None
 
 
 @dataclass
