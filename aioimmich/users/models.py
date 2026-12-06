@@ -39,11 +39,13 @@ class ImmichUser(DataClassJSONMixin):
 
     avatar_color: AvatarColor = field(metadata=field_options(alias="avatarColor"))
     email: str
-    name: str
+    name: str | None
     profile_changed_at: datetime = field(
         metadata=field_options(alias="profileChangedAt")
     )
-    profile_image_path: str = field(metadata=field_options(alias="profileImagePath"))
+    profile_image_path: str | None = field(
+        metadata=field_options(alias="profileImagePath")
+    )
     user_id: str = field(metadata=field_options(alias="id"))
 
 
@@ -54,12 +56,12 @@ class ImmichUserObject(ImmichUser):
     # non-default parameters
     created_at: datetime = field(metadata=field_options(alias="createdAt"))
     is_admin: bool = field(metadata=field_options(alias="isAdmin"))
-    oauth_id: str = field(metadata=field_options(alias="oauthId"))
+    oauth_id: str | None = field(metadata=field_options(alias="oauthId"))
     should_change_password: bool = field(
         metadata=field_options(alias="shouldChangePassword")
     )
     status: UserStatus
-    storage_label: str = field(metadata=field_options(alias="storageLabel"))
+    storage_label: str | None = field(metadata=field_options(alias="storageLabel"))
 
     # default parameters
     deleted_at: datetime | None = field(metadata=field_options(alias="deletedAt"))

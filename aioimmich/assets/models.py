@@ -35,6 +35,21 @@ class UploadStatus(StrEnum):
     REPLACED = "replaced"
 
 
+def _duration_to_ms(value: int | str | None) -> int | None:
+    """Convert an asset duration into milliseconds.
+
+    Immich v3+ returns the duration as milliseconds (`null` for still images),
+    while older versions return it as a string like `0:00:05.50000`.
+    """
+    if value is None or isinstance(value, int):
+        return value
+    try:
+        hours, minutes, seconds = value.split(":")
+        return round((int(hours) * 3600 + int(minutes) * 60 + float(seconds)) * 1000)
+    except ValueError:
+        return None
+
+
 @dataclass
 class ExifInfo(DataClassJSONMixin):
     """Exif info."""
@@ -93,7 +108,9 @@ class ImmichAsset(DataClassJSONMixin):
     asset_id: str = field(metadata=field_options(alias="id"))
     asset_type: AssetType = field(metadata=field_options(alias="type"))
     checksum: str
-    duration: str
+    duration: int | None = field(
+        metadata=field_options(deserialize=_duration_to_ms)
+    )  # in milliseconds
     file_created_at: datetime = field(metadata=field_options(alias="fileCreatedAt"))
     file_modified_at: datetime = field(metadata=field_options(alias="fileModifiedAt"))
     has_metadata: bool = field(metadata=field_options(alias="hasMetadata"))
@@ -106,7 +123,7 @@ class ImmichAsset(DataClassJSONMixin):
     original_path: str = field(metadata=field_options(alias="originalPath"))
     owner_id: str = field(metadata=field_options(alias="ownerId"))
     people: list  # TODO: proper dataclass necessary
-    thumbhash: str
+    thumbhash: str | None
     updated_at: datetime = field(metadata=field_options(alias="updatedAt"))
 
     # default parameters

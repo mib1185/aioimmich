@@ -61,7 +61,7 @@ class ImmichPeople(ImmichSubApi):
         return [
             person
             for person in await self.async_get_all_people(max_pages=50)
-            if name.lower() in person.name.lower()
+            if person.name and name.lower() in person.name.lower()
         ]
 
     async def async_get_people_count(self) -> int:

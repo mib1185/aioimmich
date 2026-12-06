@@ -8,7 +8,7 @@
       device_asset_id='web-20230131_182037.jpg-1675185639000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -61,7 +61,7 @@
       device_asset_id='web-20221222_205943.jpg-1671739185000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -114,7 +114,7 @@
       device_asset_id='web-20221222_185242.jpg-1671731574000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -167,7 +167,7 @@
       device_asset_id='web-20221115_185642.jpg-1668535006000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -224,7 +224,7 @@
       device_asset_id='web-20230131_182037.jpg-1675185639000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -277,7 +277,7 @@
       device_asset_id='web-20221222_205943.jpg-1671739185000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -330,7 +330,7 @@
       device_asset_id='web-20221222_185242.jpg-1671731574000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -383,7 +383,7 @@
       device_asset_id='web-20221115_185642.jpg-1668535006000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -440,7 +440,7 @@
       device_asset_id='web-20230131_182037.jpg-1675185639000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -493,7 +493,7 @@
       device_asset_id='web-20221222_205943.jpg-1671739185000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -546,7 +546,7 @@
       device_asset_id='web-20221222_185242.jpg-1671731574000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -599,7 +599,7 @@
       device_asset_id='web-20221115_185642.jpg-1668535006000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -656,7 +656,7 @@
       device_asset_id='web-20230131_182037.jpg-1675185639000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -709,7 +709,7 @@
       device_asset_id='web-20221222_205943.jpg-1671739185000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -762,7 +762,7 @@
       device_asset_id='web-20221222_185242.jpg-1671731574000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -815,7 +815,7 @@
       device_asset_id='web-20221115_185642.jpg-1668535006000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -872,7 +872,7 @@
       device_asset_id='web-20230131_182037.jpg-1675185639000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -925,7 +925,7 @@
       device_asset_id='web-20221222_205943.jpg-1671739185000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -978,7 +978,7 @@
       device_asset_id='web-20221222_185242.jpg-1671731574000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -1031,7 +1031,7 @@
       device_asset_id='web-20221115_185642.jpg-1668535006000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -1088,7 +1088,7 @@
       device_asset_id='web-20230131_182037.jpg-1675185639000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -1141,7 +1141,7 @@
       device_asset_id='web-20221222_205943.jpg-1671739185000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -1194,7 +1194,7 @@
       device_asset_id='web-20221222_185242.jpg-1671731574000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,
@@ -1247,7 +1247,7 @@
       device_asset_id='web-20221115_185642.jpg-1668535006000',
       device_id='WEB',
       duplicate_id=None,
-      duration='0:00:00.00000',
+      duration=0,
       exif_info=ExifInfo(
         city=None,
         country=None,

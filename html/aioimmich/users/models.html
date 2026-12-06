@@ -124,7 +124,7 @@ el.replaceWith(d);
 </dd>
 <dt id="aioimmich.users.models.ImmichUser"><code class="flex name class">
 <span>class <span class="ident">ImmichUser</span></span>
-<span>(</span><span>avatar_color: <a title="aioimmich.users.models.AvatarColor" href="#aioimmich.users.models.AvatarColor">AvatarColor</a>,<br>email: str,<br>name: str,<br>profile_changed_at: datetime,<br>profile_image_path: str,<br>user_id: str)</span>
+<span>(</span><span>avatar_color: <a title="aioimmich.users.models.AvatarColor" href="#aioimmich.users.models.AvatarColor">AvatarColor</a>,<br>email: str,<br>name: str | None,<br>profile_changed_at: datetime,<br>profile_image_path: str | None,<br>user_id: str)</span>
 </code></dt>
 <dd>
 <details class="source">
@@ -137,11 +137,13 @@ class ImmichUser(DataClassJSONMixin):
 
     avatar_color: AvatarColor = field(metadata=field_options(alias=&#34;avatarColor&#34;))
     email: str
-    name: str
+    name: str | None
     profile_changed_at: datetime = field(
         metadata=field_options(alias=&#34;profileChangedAt&#34;)
     )
-    profile_image_path: str = field(metadata=field_options(alias=&#34;profileImagePath&#34;))
+    profile_image_path: str | None = field(
+        metadata=field_options(alias=&#34;profileImagePath&#34;)
+    )
     user_id: str = field(metadata=field_options(alias=&#34;id&#34;))</code></pre>
 </details>
 <div class="desc"><p>Representation of an immich user.</p></div>
@@ -173,7 +175,7 @@ class ImmichUser(DataClassJSONMixin):
 <dd>
 <div class="desc"></div>
 </dd>
-<dt id="aioimmich.users.models.ImmichUser.name"><code class="name">var <span class="ident">name</span> : str</code></dt>
+<dt id="aioimmich.users.models.ImmichUser.name"><code class="name">var <span class="ident">name</span> : str | None</code></dt>
 <dd>
 <div class="desc"></div>
 </dd>
@@ -181,7 +183,7 @@ class ImmichUser(DataClassJSONMixin):
 <dd>
 <div class="desc"></div>
 </dd>
-<dt id="aioimmich.users.models.ImmichUser.profile_image_path"><code class="name">var <span class="ident">profile_image_path</span> : str</code></dt>
+<dt id="aioimmich.users.models.ImmichUser.profile_image_path"><code class="name">var <span class="ident">profile_image_path</span> : str | None</code></dt>
 <dd>
 <div class="desc"></div>
 </dd>
@@ -202,7 +204,7 @@ class ImmichUser(DataClassJSONMixin):
 </dd>
 <dt id="aioimmich.users.models.ImmichUserObject"><code class="flex name class">
 <span>class <span class="ident">ImmichUserObject</span></span>
-<span>(</span><span>avatar_color: <a title="aioimmich.users.models.AvatarColor" href="#aioimmich.users.models.AvatarColor">AvatarColor</a>,<br>email: str,<br>name: str,<br>profile_changed_at: datetime,<br>profile_image_path: str,<br>user_id: str,<br>created_at: datetime,<br>is_admin: bool,<br>oauth_id: str,<br>should_change_password: bool,<br>status: <a title="aioimmich.users.models.UserStatus" href="#aioimmich.users.models.UserStatus">UserStatus</a>,<br>storage_label: str,<br>deleted_at: datetime | None,<br>quota_size_in_bytes: int | None,<br>quota_usage_in_bytes: int | None,<br>updated_at: datetime | None)</span>
+<span>(</span><span>avatar_color: <a title="aioimmich.users.models.AvatarColor" href="#aioimmich.users.models.AvatarColor">AvatarColor</a>,<br>email: str,<br>name: str | None,<br>profile_changed_at: datetime,<br>profile_image_path: str | None,<br>user_id: str,<br>created_at: datetime,<br>is_admin: bool,<br>oauth_id: str | None,<br>should_change_password: bool,<br>status: <a title="aioimmich.users.models.UserStatus" href="#aioimmich.users.models.UserStatus">UserStatus</a>,<br>storage_label: str | None,<br>deleted_at: datetime | None,<br>quota_size_in_bytes: int | None,<br>quota_usage_in_bytes: int | None,<br>updated_at: datetime | None)</span>
 </code></dt>
 <dd>
 <details class="source">
@@ -216,12 +218,12 @@ class ImmichUserObject(ImmichUser):
     # non-default parameters
     created_at: datetime = field(metadata=field_options(alias=&#34;createdAt&#34;))
     is_admin: bool = field(metadata=field_options(alias=&#34;isAdmin&#34;))
-    oauth_id: str = field(metadata=field_options(alias=&#34;oauthId&#34;))
+    oauth_id: str | None = field(metadata=field_options(alias=&#34;oauthId&#34;))
     should_change_password: bool = field(
         metadata=field_options(alias=&#34;shouldChangePassword&#34;)
     )
     status: UserStatus
-    storage_label: str = field(metadata=field_options(alias=&#34;storageLabel&#34;))
+    storage_label: str | None = field(metadata=field_options(alias=&#34;storageLabel&#34;))
 
     # default parameters
     deleted_at: datetime | None = field(metadata=field_options(alias=&#34;deletedAt&#34;))
@@ -263,7 +265,7 @@ class ImmichUserObject(ImmichUser):
 <dd>
 <div class="desc"></div>
 </dd>
-<dt id="aioimmich.users.models.ImmichUserObject.oauth_id"><code class="name">var <span class="ident">oauth_id</span> : str</code></dt>
+<dt id="aioimmich.users.models.ImmichUserObject.oauth_id"><code class="name">var <span class="ident">oauth_id</span> : str | None</code></dt>
 <dd>
 <div class="desc"></div>
 </dd>
@@ -283,7 +285,7 @@ class ImmichUserObject(ImmichUser):
 <dd>
 <div class="desc"></div>
 </dd>
-<dt id="aioimmich.users.models.ImmichUserObject.storage_label"><code class="name">var <span class="ident">storage_label</span> : str</code></dt>
+<dt id="aioimmich.users.models.ImmichUserObject.storage_label"><code class="name">var <span class="ident">storage_label</span> : str | None</code></dt>
 <dd>
 <div class="desc"></div>
 </dd>

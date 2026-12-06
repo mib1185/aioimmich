@@ -57,6 +57,36 @@ async def test_get_all_assets_v4(mock_immich_with_data, mock_aiointercept):
     assert all(asset.resized is None for asset in assets)
 
 
+async def test_get_all_assets_v4_nullable_fields(
+    mock_immich_with_data, mock_aiointercept
+):
+    """Test async_get_all with api v4 (duration in ms, nullable thumbhash)."""
+    mock_aiointercept.post(
+        f"https://{MOCK_IMMICH_HOST}:2283/api/search/metadata",
+        body=json.dumps(
+            {
+                "assets": {
+                    "items": [
+                        {**MOCK_DATA_ALBUM_1_ASSETS[0], "duration": 5500},
+                        {
+                            **MOCK_DATA_ALBUM_1_ASSETS[1],
+                            "duration": None,
+                            "thumbhash": None,
+                        },
+                    ],
+                    "nextPage": None,
+                }
+            }
+        ),
+    )
+    api = await mock_immich_with_data()
+    assets = await api.search.async_get_all()
+    assert len(assets) == 2
+    assert assets[0].duration == 5500
+    assert assets[1].duration is None
+    assert assets[1].thumbhash is None
+
+
 async def test_get_all_favorite_assets(
     mock_immich_with_data, mock_aiointercept, snapshot: SnapshotAssertion
 ):
