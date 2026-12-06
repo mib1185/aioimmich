@@ -185,7 +185,7 @@ dev = [
     { name = "aiointercept", specifier = "==1.0.0" },
     { name = "black", specifier = "==26.10.1" },
     { name = "mypy", specifier = "==2.4.1" },
-    { name = "pdoc3", specifier = "==0.11.6" },
+    { name = "pdoc3", git = "https://github.com/pdoc3/pdoc.git?rev=b8b7748a98868f1cbc4395a54a8b9fc5a345b616" },
     { name = "pre-commit-hooks", specifier = "==6.0.0" },
     { name = "prek", specifier = "==0.6.0" },
     { name = "pylint", specifier = "==4.1.5" },
@@ -1010,15 +1010,11 @@ wheels = [
 
 [[package]]
 name = "pdoc3"
-version = "0.11.6"
-source = { registry = "https://pypi.org/simple" }
+version = "0.11.7.dev16+gb8b7748a9"
+source = { git = "https://github.com/pdoc3/pdoc.git?rev=b8b7748a98868f1cbc4395a54a8b9fc5a345b616#b8b7748a98868f1cbc4395a54a8b9fc5a345b616" }
 dependencies = [
     { name = "mako" },
     { name = "markdown" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/ed/f0/07d8b771b99c16a06741cd7b2639494a15357df819ecf899c33b87db6257/pdoc3-0.11.6.tar.gz", hash = "sha256:1ea5e84b87a754d191fb64bf5e517ca6c50d0d84a614c1efecf6b46d290ae387", size = 177107, upload-time = "2025-03-20T22:53:53.099Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/df/98/629f269c2bd91bdcac147aad5cf51ceb645c0196e23a41ee3c051125190f/pdoc3-0.11.6-py3-none-any.whl", hash = "sha256:8b72723767bd48d899812d2aec8375fc1c3476e179455db0b4575e6dccb44b93", size = 255188, upload-time = "2025-03-20T22:53:51.671Z" },
 ]
 
 [[package]]
