@@ -136,7 +136,7 @@ class ImmichApi:
             LOGGER.error(
                 "Error while getting data: %s: %s",
                 err.__class__.__name__,
-                err.__class__.__cause__,
+                err,
             )
             raise err
 
