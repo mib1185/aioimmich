@@ -317,6 +317,70 @@ class ImmichUserObject(ImmichUser):
 </li>
 </ul>
 </dd>
+<dt id="aioimmich.users.models.ImmichUserSession"><code class="flex name class">
+<span>class <span class="ident">ImmichUserSession</span></span>
+<span>(</span><span>session_id: str, updated_at: datetime, app_version: str | None = None)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@dataclass
+class ImmichUserSession(DataClassJSONMixin):
+    &#34;&#34;&#34;Metadata for an authenticated Immich session.&#34;&#34;&#34;
+
+    session_id: str = field(metadata=field_options(alias=&#34;id&#34;))
+    updated_at: datetime = field(metadata=field_options(alias=&#34;updatedAt&#34;))
+    app_version: str | None = field(
+        default=None, metadata=field_options(alias=&#34;appVersion&#34;)
+    )
+
+    def __post_init__(self) -&gt; None:
+        &#34;&#34;&#34;Reject ambiguous session timestamps.&#34;&#34;&#34;
+        if self.updated_at.utcoffset() is None:
+            raise ValueError(&#34;Session updatedAt must include a timezone&#34;)</code></pre>
+</details>
+<div class="desc"><p>Metadata for an authenticated Immich session.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li>mashumaro.mixins.json.DataClassJSONMixin</li>
+<li>mashumaro.mixins.dict.DataClassDictMixin</li>
+</ul>
+<h3>Static methods</h3>
+<dl>
+<dt id="aioimmich.users.models.ImmichUserSession.from_dict"><code class="name flex">
+<span>def <span class="ident">from_dict</span></span>(<span>d, *, dialect=None)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+<h3>Instance variables</h3>
+<dl>
+<dt id="aioimmich.users.models.ImmichUserSession.app_version"><code class="name">var <span class="ident">app_version</span> : str | None</code></dt>
+<dd>
+<div class="desc"><p>The type of the None singleton.</p></div>
+</dd>
+<dt id="aioimmich.users.models.ImmichUserSession.session_id"><code class="name">var <span class="ident">session_id</span> : str</code></dt>
+<dd>
+<div class="desc"><p>The type of the None singleton.</p></div>
+</dd>
+<dt id="aioimmich.users.models.ImmichUserSession.updated_at"><code class="name">var <span class="ident">updated_at</span> : datetime.datetime</code></dt>
+<dd>
+<div class="desc"><p>The type of the None singleton.</p></div>
+</dd>
+</dl>
+<h3>Methods</h3>
+<dl>
+<dt id="aioimmich.users.models.ImmichUserSession.to_dict"><code class="name flex">
+<span>def <span class="ident">to_dict</span></span>(<span>self)</span>
+</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
 <dt id="aioimmich.users.models.UserStatus"><code class="flex name class">
 <span>class <span class="ident">UserStatus</span></span>
 <span>(</span><span>*args, **kwds)</span>
@@ -415,6 +479,16 @@ class ImmichUserObject(ImmichUser):
 <li><code><a title="aioimmich.users.models.ImmichUserObject.storage_label" href="#aioimmich.users.models.ImmichUserObject.storage_label">storage_label</a></code></li>
 <li><code><a title="aioimmich.users.models.ImmichUserObject.to_dict" href="#aioimmich.users.models.ImmichUserObject.to_dict">to_dict</a></code></li>
 <li><code><a title="aioimmich.users.models.ImmichUserObject.updated_at" href="#aioimmich.users.models.ImmichUserObject.updated_at">updated_at</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="aioimmich.users.models.ImmichUserSession" href="#aioimmich.users.models.ImmichUserSession">ImmichUserSession</a></code></h4>
+<ul class="">
+<li><code><a title="aioimmich.users.models.ImmichUserSession.app_version" href="#aioimmich.users.models.ImmichUserSession.app_version">app_version</a></code></li>
+<li><code><a title="aioimmich.users.models.ImmichUserSession.from_dict" href="#aioimmich.users.models.ImmichUserSession.from_dict">from_dict</a></code></li>
+<li><code><a title="aioimmich.users.models.ImmichUserSession.session_id" href="#aioimmich.users.models.ImmichUserSession.session_id">session_id</a></code></li>
+<li><code><a title="aioimmich.users.models.ImmichUserSession.to_dict" href="#aioimmich.users.models.ImmichUserSession.to_dict">to_dict</a></code></li>
+<li><code><a title="aioimmich.users.models.ImmichUserSession.updated_at" href="#aioimmich.users.models.ImmichUserSession.updated_at">updated_at</a></code></li>
 </ul>
 </li>
 <li>

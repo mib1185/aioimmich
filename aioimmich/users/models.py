@@ -72,3 +72,19 @@ class ImmichUserObject(ImmichUser):
         metadata=field_options(alias="quotaUsageInBytes")
     )
     updated_at: datetime | None = field(metadata=field_options(alias="updatedAt"))
+
+
+@dataclass
+class ImmichUserSession(DataClassJSONMixin):
+    """Metadata for an authenticated Immich session."""
+
+    session_id: str = field(metadata=field_options(alias="id"))
+    updated_at: datetime = field(metadata=field_options(alias="updatedAt"))
+    app_version: str | None = field(
+        default=None, metadata=field_options(alias="appVersion")
+    )
+
+    def __post_init__(self) -> None:
+        """Reject ambiguous session timestamps."""
+        if self.updated_at.utcoffset() is None:
+            raise ValueError("Session updatedAt must include a timezone")
