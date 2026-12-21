@@ -74,7 +74,18 @@ el.replaceWith(d);
         &#34;&#34;&#34;
         result = await self.api.async_do_request(&#34;users/me&#34;)
         assert isinstance(result, dict)
-        return ImmichUserObject.from_dict(result)</code></pre>
+        return ImmichUserObject.from_dict(result)
+
+    async def async_get_user_sessions_admin(
+        self, user_id: str
+    ) -&gt; list[ImmichUserSession]:
+        &#34;&#34;&#34;Get a user&#39;s sessions as an administrator with adminSession.read.&#34;&#34;&#34;
+        result = await self.api.async_do_request(f&#34;admin/users/{user_id}/sessions&#34;)
+        if not isinstance(result, list) or not all(
+            isinstance(item, dict) for item in result
+        ):
+            raise ValueError(&#34;Expected a list of sessions&#34;)
+        return [ImmichUserSession.from_dict(item) for item in result]</code></pre>
 </details>
 <div class="desc"><p>Immich users api.</p>
 <p>Immich sub api init.</p></div>
@@ -106,6 +117,27 @@ el.replaceWith(d);
 <h2 id="returns">Returns</h2>
 <p>my own user info as <code>ImmichUserObject</code></p></div>
 </dd>
+<dt id="aioimmich.users.ImmichUsers.async_get_user_sessions_admin"><code class="name flex">
+<span>async def <span class="ident">async_get_user_sessions_admin</span></span>(<span>self, user_id: str) ‑> list[<a title="aioimmich.users.models.ImmichUserSession" href="models.html#aioimmich.users.models.ImmichUserSession">ImmichUserSession</a>]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">async def async_get_user_sessions_admin(
+    self, user_id: str
+) -&gt; list[ImmichUserSession]:
+    &#34;&#34;&#34;Get a user&#39;s sessions as an administrator with adminSession.read.&#34;&#34;&#34;
+    result = await self.api.async_do_request(f&#34;admin/users/{user_id}/sessions&#34;)
+    if not isinstance(result, list) or not all(
+        isinstance(item, dict) for item in result
+    ):
+        raise ValueError(&#34;Expected a list of sessions&#34;)
+    return [ImmichUserSession.from_dict(item) for item in result]</code></pre>
+</details>
+<div class="desc"><p>Get a user's sessions as an administrator with adminSession.read.</p></div>
+</dd>
 </dl>
 </dd>
 </dl>
@@ -132,6 +164,7 @@ el.replaceWith(d);
 <h4><code><a title="aioimmich.users.ImmichUsers" href="#aioimmich.users.ImmichUsers">ImmichUsers</a></code></h4>
 <ul class="">
 <li><code><a title="aioimmich.users.ImmichUsers.async_get_my_user" href="#aioimmich.users.ImmichUsers.async_get_my_user">async_get_my_user</a></code></li>
+<li><code><a title="aioimmich.users.ImmichUsers.async_get_user_sessions_admin" href="#aioimmich.users.ImmichUsers.async_get_user_sessions_admin">async_get_user_sessions_admin</a></code></li>
 </ul>
 </li>
 </ul>
